@@ -45,7 +45,7 @@ Before each build, `tools/check.mjs` stops everything if a photo still holds hid
 
 ## Before this one
 
-The 2019 version is [here](https://github.com/nayaksom/website_v5).
+My older websites are on GitHub too: [2012](https://github.com/nayaksom/website_v1), [2016](https://github.com/nayaksom/website_v3), [2017](https://github.com/nayaksom/website_v4) and [2019](https://github.com/nayaksom/website_v5).
 
 ## Photos
 
