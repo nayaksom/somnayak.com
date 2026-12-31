@@ -1,0 +1,146 @@
+---
+import { getImage } from 'astro:assets';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/instrument-sans/wght-italic.css';
+import Logo from '../components/Logo.astro';
+import '@fontsource/mrs-saint-delafield/latin.css';
+import '../styles/site.css';
+import bodyFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import heroWide from '../assets/hero-wide.webp';
+import heroPhone from '../assets/hero-phone.webp';
+import jimmy from '../assets/jimmy.webp';
+import mountain from '../assets/mountain.webp';
+import beach from '../assets/beach.webp';
+import cliff from '../assets/cliff.webp';
+import log from '../assets/log.webp';
+import { now, links, jobs, schools, made, projects } from '../data/site';
+
+const url = 'https://somnayak.com/';
+const about = 'Som Nayak lives in Seattle, works in supply chain, and answers to a very fluffy dog.';
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Som Nayak', alternateName: 'Soumyajit Nayak', url,
+  image: url + 'share.jpg', jobTitle: jobs[0].title, worksFor: { '@type': 'Organization', name: 'Amazon' },
+  alumniOf: ['UNC Kenan-Flagler Business School', 'National Institute of Technology Rourkela'].map(name => ({ '@type': 'CollegeOrUniversity', name })),
+  homeLocation: { '@type': 'City', name: 'Seattle' }, sameAs: [links.linkedin, links.github],
+};
+const photos = [
+  { img: mountain, alt: 'Som on a rock above a wide valley' }, { img: beach, alt: 'Som sitting by the sea' },
+  { img: cliff, alt: 'Som and Jimmy above the surf' }, { img: log, alt: 'Som on a driftwood log' },
+];
+const avif = (src: ImageMetadata, widths: number[], quality: number) => getImage({ src, widths, format: 'avif', quality });
+const wide = await avif(heroWide, [1200, 1800, 2400], 62), phone = await avif(heroPhone, [700, 1000, 1300], 58);
+const plain = await getImage({ src: heroPhone, width: 1000, format: 'webp', quality: 76 }); // for old browsers
+const dog = await avif(jimmy, [500, 750, 1000], 62), grid = await Promise.all(photos.map(p => avif(p.img, [320, 480, 640], 62)));
+const arrow = 'M5 12h14M13.5 6.5 19 12l-5.5 5.5';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Som Nayak</title>
+<meta name="description" content={about}>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href={url}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Som Nayak">
+<meta property="og:description" content={about}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={url + 'share.jpg'}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Som and Jimmy, a fluffy white dog, nose to nose on the rocks">
+<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+</head>
+<body>
+<nav class="bar" aria-label="Menu"><a class="n" href="#top" aria-label="Som Nayak, back to the top"><Logo play /></a><a href="#me">Me</a><a href="#life">Life</a><a href="#work">Work</a></nav>
+
+<main>
+<header class="hero" id="top">
+  <picture class="shot">
+    <source media="(min-width:760px)" type="image/avif" srcset={wide.srcSet.attribute} sizes="(min-aspect-ratio:6/5) min(100vw,128svh), 100vw" width={heroWide.width} height={heroWide.height}>
+    <source media="(max-width:759.98px)" type="image/avif" srcset={phone.srcSet.attribute} sizes="106vw" width={heroPhone.width} height={heroPhone.height}>
+    <img src={plain.src} width={heroPhone.width} height={heroPhone.height} alt="Som and Jimmy, a fluffy white dog, nose to nose on the rocks" fetchpriority="high">
+  </picture>
+  <div class="txt col">
+    <h1>Hi, I’m Som.</h1>
+    <p class="say">I live in Seattle, work in Supply Chain, and answer to a <em>very</em> fluffy dog.</p>
+    <p class="now">As of {now.asOf}<br>Building a <b>{now.building}</b><br>Reading <b>{now.reading}</b><br>Playing <b>{now.playing[0]}</b> and <b>{now.playing[1]}</b></p>
+    <a class="dn" href="#me" aria-label="Go to About me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6.5 13.5 12 19l5.5-5.5"/></svg></a>
+  </div>
+</header>
+
+<section class="col two" id="me">
+  <h2>About me</h2>
+  <div class="big">
+    <p>I come from Bhubaneswar in India and live in Seattle with my wife and our dog.</p>
+    <p>I am curious about how things work, so I take them apart to find out. Most of them go back together.</p>
+    <p>These days I am learning self-hosting, which means running our own apps on a server at home instead of in somebody else’s cloud. When I am not doing that, I am probably planning a garden bed or <em>one more</em> project for the house.</p>
+    <p>The rest of my free time goes to video games, thriller TV shows or a book.</p>
+    <p class="sig" role="img" aria-label="Som">Som</p>
+  </div>
+</section>
+
+<section class="col" id="life">
+  <h2>Off the clock</h2>
+  <div class="jim blend">
+    <div>
+      <h3>Jimmy</h3>
+      <p>Goldendoodle. Head of morale. Comes on every trip we can manage, and does not take meetings.</p>
+      <div class="more">
+        {links.jimmyPhotos && <a class="go" href={links.jimmyPhotos}>Check out his photos <svg viewBox="0 0 24 24" aria-hidden="true"><path d={arrow}/></svg></a>}
+        <a class="go" href={links.jimmyInstagram}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg> Instagram</a>
+      </div>
+    </div>
+    <img src={dog.src} srcset={dog.srcSet.attribute} sizes="(min-width:760px) 402px, 78vw" width={jimmy.width} height={jimmy.height} alt="Jimmy sitting up straight, smiling" loading="lazy">
+  </div>
+  <div class="grid">{photos.map((p, i) => <span><img src={grid[i].src} srcset={grid[i].srcSet.attribute} sizes="(min-width:760px) 230px, 46vw" width={p.img.width} height={p.img.height} alt={p.alt} loading="lazy"></span>)}</div>
+</section>
+
+<section class="col" id="work">
+  <h2>What I do</h2>
+  <div class="cards" role="group" aria-label="Choose a job">
+    {jobs.map((j, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}><b>{j.company}</b><span>{j.where}<br>{j.when}</span></button>)}
+  </div>
+  <div class="jobs" aria-live="polite">
+    {jobs.map(j => <div><h3><span class="at">{j.company}: </span>{j.title}</h3><p>{j.text}</p></div>)}
+  </div>
+  <p class="skill">Strategy, operations, P&amp;L and the occasional spreadsheet.</p>
+  {links.resume && <p><a class="go" href={links.resume}>Résumé <svg viewBox="0 0 24 24" aria-hidden="true"><path d={arrow}/></svg></a></p>}
+</section>
+
+<section class="col two" id="school">
+  <h2>Education</h2>
+  <ul class="list">{schools.map(s => <li><b>{s.name}</b><span>{s.text}</span></li>)}</ul>
+</section>
+
+<section class="col two" id="made">
+  <h2>Things I made</h2>
+  <ul class="list made">{made.map(m => <li>{m.url
+    ? <a href={m.url}><b>{m.name} <svg viewBox="0 0 24 24" aria-hidden="true"><path d={arrow}/></svg></b><span>{m.text}</span></a>
+    : <Fragment><b>{m.name}</b><span>{m.text}</span></Fragment>}</li>)}</ul>
+</section>
+
+<section class="col two" id="now">
+  <h2>Recent projects</h2>
+  <ul class="list made pair">{projects.map(p => <li>{p.url
+    ? <a href={p.url}><b>{p.name} <svg viewBox="0 0 24 24" aria-hidden="true"><path d={arrow}/></svg></b></a>
+    : <b>{p.name}</b>}</li>)}</ul>
+</section>
+
+<section class="col two" id="find">
+  <h2>Find me</h2>
+  <div class="ico">
+    <a href={links.linkedin} aria-label="LinkedIn"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v11H4zM6 3.6a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM10 9h3.8v1.6c.6-1 1.9-1.9 3.7-1.9 3.6 0 4.5 2.2 4.5 5.4V20h-4v-5.3c0-1.5-.3-2.8-1.9-2.8-1.7 0-2.1 1.3-2.1 2.8V20h-4z"/></svg></a>
+    <a href={links.github} aria-label="GitHub"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+  </div>
+</section>
+</main>
+<footer class="col"><Logo />Som Nayak, 2027, Seattle</footer>
+<script src="../scripts/site.js"></script>
+</body>
+</html>

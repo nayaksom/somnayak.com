@@ -1,0 +1,9 @@
+---
+// Som's name in his own letters. Class "play" runs the animation once: the S turns over into the N,
+// the N slides to its place, and the other letters turn in one after another.
+import { shapes, letters, width } from '../data/logo';
+const { play = false } = Astro.props;
+const start = [0, 1.4, 1.7, 0, 1.9, 2.03, 2.16, 2.29]; // seconds; each letter waits until the N has moved past
+---
+<span class:list={['logo', { play }]} aria-hidden="true" style={`--all:${width}`}>{letters.map((l, i) =>
+  <svg viewBox={`0 0 ${l.w * 1000} 1000`} class={i === 3 ? 'flip' : i > 0 ? 'turn' : undefined} style={`--x:${l.x};--w:${l.w};--d:${start[i]}s`}><path d={shapes[l.c]}/></svg>)}</span>

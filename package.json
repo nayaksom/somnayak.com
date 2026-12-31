@@ -1,0 +1,22 @@
+{
+  "name": "somnayak.com",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "node tools/check.mjs",
+    "build": "node tools/check.mjs && astro build && node tools/check.mjs dist",
+    "preview": "astro preview",
+    "book": "node tools/currently-reading.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource/antonio": "^6.0.0",
+    "@fontsource/mrs-saint-delafield": "^6.0.0",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
